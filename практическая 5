@@ -1,0 +1,81 @@
+#include <iostream> 
+#include <limits>   
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    double num1, num2; 
+    char operation;    
+
+    std::cout << "Добро пожаловать в простой калькулятор!" << std::endl;
+    std::cout << "Доступные операции: +, -, *, /, %" << std::endl;
+    std::cout << "------------------------------------" << std::endl;
+
+    std::cout << "Введите операцию (+, -, *, /, %): ";
+    std::cin >> operation;
+
+
+    if (operation != '+' && operation != '-' && operation != '*' && operation != '/' && operation != '%') {
+        std::cout << "Ошибка: Некорректная операция. Пожалуйста, используйте +, -, *, / или %." << std::endl;
+        return 1; 
+    }
+
+   
+    std::cout << "Введите первое число: ";
+    while (!(std::cin >> num1)) {
+        std::cout << "Ошибка: Некорректный ввод. Пожалуйста, введите число: ";
+        std::cin.clear(); 
+      
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+
+   
+    std::cout << "Введите второе число: ";
+    
+    while (!(std::cin >> num2)) {
+        std::cout << "Ошибка: Некорректный ввод. Пожалуйста, введите число: ";
+        std::cin.clear(); 
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+
+    double result; 
+
+   
+    if (operation == '+') {
+        result = num1 + num2;
+        std::cout << "[ + ] Результат: " << num1 << " + " << num2 << " = " << result << std::endl;
+    }
+    else if (operation == '-') {
+        result = num1 - num2;
+        std::cout << "[ - ] Результат: " << num1 << " - " << num2 << " = " << result << std::endl;
+    }
+    else if (operation == '*') {
+        result = num1 * num2;
+        std::cout << "[ * ] Результат: " << num1 << " * " << num2 << " = " << result << std::endl;
+    }
+    else if (operation == '/') {
+       
+        if (num2 == 0) {
+            std::cout << "Ошибка: Деление на ноль запрещено!" << std::endl;
+            return 1; 
+        }
+        result = num1 / num2;
+        std::cout << "[ / ] Результат: " << num1 << " / " << num2 << " = " << result << std::endl;
+    }
+    else if (operation == '%') {
+
+        if (static_cast<long long>(num2) == 0) { 
+            std::cout << "Ошибка: Деление на ноль запрещено!" << std::endl;
+            return 1;
+        }
+        result = static_cast<long long>(num1) % static_cast<long long>(num2);
+        std::cout << "[ % ] Результат (целочисленное деление по модулю): "
+            << static_cast<long long>(num1) << " % " << static_cast<long long>(num2)
+            << " = " << result << std::endl;
+    }
+ 
+
+    std::cout << "------------------------------------" << std::endl;
+    std::cout << "Спасибо за использование калькулятора!" << std::endl;
+
+    return 0; 
+}
